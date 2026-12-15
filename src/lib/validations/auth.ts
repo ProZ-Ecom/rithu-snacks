@@ -7,6 +7,7 @@ export {
   resendRegisterOtpSchema,
   resendForgotPasswordOtpSchema,
   resetPasswordSchema,
+  completeGoogleSchema,
   sendEmailOtpSchema,
   verifyEmailOtpSchema,
   type LoginInput,
@@ -17,6 +18,7 @@ export {
   type ResendRegisterOtpInput,
   type ResendForgotPasswordOtpInput,
   type ResetPasswordInput,
+  type CompleteGoogleInput,
   type SendEmailOtpInput,
   type VerifyEmailOtpInput,
 } from "@/features/auth/validations/auth.schema";

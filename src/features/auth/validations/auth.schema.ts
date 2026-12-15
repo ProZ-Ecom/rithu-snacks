@@ -113,3 +113,24 @@ export const resetPasswordSchema = z
   });
 
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
+
+export const completeGoogleSchema = z
+  .object({
+    password: z
+      .string({ message: "Password is required" })
+      .min(8, "Password must be at least 8 characters")
+      .max(100, "Password cannot exceed 100 characters")
+      .regex(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
+        "Password must contain at least one uppercase letter, one lowercase letter, and one number"
+      ),
+    confirmPassword: z
+      .string({ message: "Please confirm your password" })
+      .min(1, "Please confirm your password"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ["confirmPassword"],
+  });
+
+export type CompleteGoogleInput = z.infer<typeof completeGoogleSchema>;
